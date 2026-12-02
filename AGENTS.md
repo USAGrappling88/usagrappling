@@ -5,3 +5,4 @@
 - Apply reviewed event terminology corrections in presentation and map legacy petition labels without changing stored values; this preserves existing integrations and keeps preview-only edits from modifying the live database.
 - Keep unresolved policy questions and audit reports in `.lovable/reviews`, never public exports; organizational review notes must not become AI knowledge or public policies.
 - Keep discipline definitions and verified federation rules URLs in `src/content/disciplines.ts`; rules views and FAQ knowledge exports consume that source so rulebook links cannot drift.
+- Use `src/lib/eventCalendar.ts` for public Events date grouping against the Central calendar day; archive flags control retrieval visibility, not whether an event date is past.

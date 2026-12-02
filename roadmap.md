@@ -14,3 +14,8 @@
 - [x] Add the rules library and update website, FAQ, and AI knowledge references without changing services or qualification pathways.
 - [x] Verify downloads, public knowledge, desktop/mobile flows, and tests; prepare a private report without publishing.
 - [ ] Review any additional instructions beyond the upload's cut-off ending — awaiting the remainder of the brief.
+
+## Evergreen Events page
+
+- [x] Replace the dated heading and subtitle and add year-free Events metadata.
+- [x] Verify all discipline filters and actual-date grouping, preserving existing listings and services.

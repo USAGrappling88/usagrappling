@@ -1,5 +1,6 @@
 import { presentEvent } from "@/content/competition";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { EVENT_STYLE_CONFIG } from "@/lib/stateAbbreviations";
 import { getTodayCentralDateString, parseDateOnly } from "@/lib/dateUtils";
+import { categorizeEvents } from "@/lib/eventCalendar";
 import {
   Select,
   SelectContent,
@@ -38,6 +40,12 @@ interface Event {
 const Events = () => {
   const [styleFilter, setStyleFilter] = useState<string>("all");
   const [showArchived, setShowArchived] = useState(false);
+  const [todayCentral, setTodayCentral] = useState(getTodayCentralDateString);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setTodayCentral(getTodayCentralDateString()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
   
   const { data: events, isLoading } = useQuery({
     queryKey: ["public-events", showArchived],
@@ -64,14 +72,7 @@ const Events = () => {
   }) || [];
 
   // Split into upcoming and past based on US Central date boundary
-  const todayCentral = getTodayCentralDateString();
-
-  const upcomingEvents = filteredEvents.filter(
-    (e) => e.event_date >= todayCentral && !e.is_archived
-  );
-  const pastEvents = filteredEvents.filter(
-    (e) => e.event_date < todayCentral || e.is_archived
-  );
+  const { upcomingEvents, pastEvents } = categorizeEvents(filteredEvents, todayCentral);
 
   // Group by month for upcoming
   const groupedByMonth: Record<string, Event[]> = {};
@@ -85,6 +86,16 @@ const Events = () => {
 
   return (
     <Layout>
+      <Helmet>
+        <title>Upcoming Events | USA Grappling</title>
+        <meta name="description" content="Explore USA Grappling sanctioned competitions in Sport Jiu-Jitsu, Grappling, and Catch Wrestling." />
+        <link rel="canonical" href="https://www.usa-grappling.com/events" />
+        <meta property="og:title" content="Upcoming Events | USA Grappling" />
+        <meta property="og:description" content="Explore USA Grappling sanctioned competitions in Sport Jiu-Jitsu, Grappling, and Catch Wrestling." />
+        <meta property="og:url" content="https://www.usa-grappling.com/events" />
+        <meta name="twitter:title" content="Upcoming Events | USA Grappling" />
+        <meta name="twitter:description" content="Explore USA Grappling sanctioned competitions in Sport Jiu-Jitsu, Grappling, and Catch Wrestling." />
+      </Helmet>
       {/* Hero */}
       <section className="py-20 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground">
         <div className="container mx-auto px-4">
@@ -93,10 +104,10 @@ const Events = () => {
               Competition Calendar
             </span>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              2025 Events
+              Upcoming Events
             </h1>
             <p className="text-primary-foreground/90 text-lg md:text-xl mb-8">
-              Find USA Grappling sanctioned competitions in Sport Jiu-Jitsu, Grappling, and Catch Wrestling near you.
+              Explore USA Grappling sanctioned competitions in Sport Jiu-Jitsu, Grappling, and Catch Wrestling.
             </p>
             <Button asChild variant="secondary"><a href="/rules">Competition Disciplines &amp; Rules Library</a></Button>
           </div>
