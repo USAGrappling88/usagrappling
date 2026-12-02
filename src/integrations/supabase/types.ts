@@ -28,6 +28,7 @@ export type Database = {
           style: Database["public"]["Enums"]["event_style"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_date: string
@@ -88,6 +89,7 @@ export type Database = {
           wire_summary: string | null
           wire_title: string | null
         }
+        ComputedFields: never
         Insert: {
           approval_note?: string | null
           body_html?: string | null
@@ -160,6 +162,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -209,6 +212,7 @@ export type Database = {
           updated_at: string
           worked_with_usag_before: boolean | null
         }
+        ComputedFields: never
         Insert: {
           admin_grade?: number | null
           admin_notes?: string | null
@@ -282,6 +286,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -322,6 +327,7 @@ export type Database = {
           style: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           admin_rating?: number | null
