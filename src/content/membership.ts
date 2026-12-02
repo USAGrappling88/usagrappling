@@ -1,3 +1,5 @@
+import { disciplineList } from "./disciplines";
+
 export const MEMBERSHIP_URL = "https://usag.uventex.com/memberships";
 export const FAQ_URL = "https://www.usa-grappling.com/faq";
 export const KNOWLEDGE_BASE_PATH = "/knowledge-base/usag-faq.md";
@@ -36,7 +38,7 @@ export const benefitDisclaimer = "Membership does not guarantee insurance covera
 const athleteFeatures = [
   "Secondary sports accident insurance for eligible activities, subject to policy terms",
   "Applicable general liability protection",
-  "Sport Jiu-Jitsu and Grappling competition opportunities",
+  `${disciplineList} competition opportunities`,
   "Designated Team USA qualification pathways",
   "Membership in the national grappling community",
 ];
@@ -45,6 +47,6 @@ export const memberships = [
   { id: "youth", title: "Youth Athlete Membership", price: membershipPrices.youthAthlete, period: "/year", description: "For youth athletes.", features: athleteFeatures, cta: "Become a Member", popular: false, url: "https://usag.uventex.com/events/event/337467" },
   { id: "adult", title: "Adult Athlete Membership", price: membershipPrices.adultAthlete, period: "/year", description: "For adult athletes.", features: athleteFeatures, cta: "Become a Member", popular: true, url: "https://usag.uventex.com/events/event/337467" },
   { id: "leader", title: "Grappling Leader Membership", price: membershipPrices.grapplingLeader, period: "/year", description: "For coaches, instructors, and officials.", features: ["Applicable insurance protection, subject to policy terms", "USA Grappling organizational affiliation", "Access to applicable programs and opportunities", "Background check & abuse prevention training required"], cta: "Join as Leader", popular: false, url: "https://usag.uventex.com/events/event/337468" },
-  { id: "academy", title: "Academy Charter", price: membershipPrices.academyCharter, period: "/year", description: "For Sport Jiu-Jitsu and Grappling academies and clubs.", features: ["Official USA Grappling organizational affiliation", "Applicable general liability protection", "Certificate of Insurance requests, subject to policy requirements", "Individual memberships are separate"], cta: "Become a Chartered Academy", popular: false, url: "https://usag.uventex.com/events/event/337469" },
-  { id: "event", title: "Event Sanction", price: membershipPrices.eventSanction, period: "/event", description: "For Sport Jiu-Jitsu and Grappling event organizers.", features: ["Formal USA Grappling event affiliation", "Applicable insurance protection, subject to eligibility and compliance", "Certificate of Insurance requests", "Confirm sanctioning requirements with USA Grappling"], cta: "Sanction Your Event", popular: false, url: MEMBERSHIP_URL },
+  { id: "academy", title: "Academy Charter", price: membershipPrices.academyCharter, period: "/year", description: `For ${disciplineList} academies and clubs.`, features: ["Official USA Grappling organizational affiliation", "Applicable general liability protection", "Certificate of Insurance requests, subject to policy requirements", "Individual memberships are separate"], cta: "Become a Chartered Academy", popular: false, url: "https://usag.uventex.com/events/event/337469" },
+  { id: "event", title: "Event Sanction", price: membershipPrices.eventSanction, period: "/event", description: `For ${disciplineList} event organizers.`, features: ["Formal USA Grappling event affiliation", "Applicable insurance protection, subject to eligibility and compliance", "Certificate of Insurance requests", "Confirm sanctioning requirements with USA Grappling"], cta: "Sanction Your Event", popular: false, url: MEMBERSHIP_URL },
 ];

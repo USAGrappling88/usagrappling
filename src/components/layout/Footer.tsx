@@ -12,6 +12,7 @@ const footerLinks = {
   ],
   resources: [
     { label: "FAQ", href: "/faq" },
+    { label: "Rules Library", href: "/rules" },
     { label: "Events", href: "https://usag.smoothcomp.com/en/federation/362/events", external: true },
     { label: "Privacy Policy", href: "/privacy" },
   ],
@@ -40,7 +41,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-primary-foreground/70 text-sm leading-relaxed">
-              The national governing body for grappling in the United States. Train. Compete. Represent.
+              Supporting Sport Jiu-Jitsu, Grappling, and Catch Wrestling in the United States. Train. Compete. Represent.
             </p>
           </div>
 

@@ -96,8 +96,9 @@ const Events = () => {
               2025 Events
             </h1>
             <p className="text-primary-foreground/90 text-lg md:text-xl mb-8">
-              Find USA Grappling sanctioned competitions near you.
+              Find USA Grappling sanctioned competitions in Sport Jiu-Jitsu, Grappling, and Catch Wrestling near you.
             </p>
+            <Button asChild variant="secondary"><a href="/rules">Competition Disciplines &amp; Rules Library</a></Button>
           </div>
         </div>
       </section>

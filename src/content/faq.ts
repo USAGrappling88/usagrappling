@@ -1,4 +1,5 @@
 import { athleteBilling, CONTACT_EMAIL, CONTACT_PHONE, FAQ_URL, insurance, insuranceDisclaimer, KNOWLEDGE_BASE_PATH, MEMBERSHIP_URL, membershipPrices, SUPPORT_EMAIL } from "./membership";
+import { competitionDisciplines, disciplineList, disciplineStatement, rulesNotice } from "./disciplines";
 
 export interface FaqEntry {
   id: string;
@@ -17,21 +18,21 @@ const generalContact = `Contact USA Grappling at ${CONTACT_EMAIL} or ${CONTACT_P
 const money = (value: number) => `$${value.toLocaleString("en-US")}`;
 
 export const faqTitle = "USA Grappling Membership FAQ";
-export const faqDescription = "Membership prices, benefits, insurance and claims, Academy Charters, event sanctioning, athlete safety, Sport Jiu-Jitsu and Grappling, and Team USA opportunities.";
+export const faqDescription = `Membership prices, benefits, insurance and claims, Academy Charters, event sanctioning, athlete safety, ${disciplineList}, official rulebooks, and Team USA opportunities.`;
 
 export const faqCategories: FaqCategory[] = [
   {
     id: "general", title: "General Information", faqs: [
-      { id: "about", question: "What is USA Grappling?", paragraphs: ["USA Grappling is a nonprofit national grappling federation dedicated to the growth, development, safety, and recognition of Sport Jiu-Jitsu and Grappling in the United States.", "USA Grappling supports athletes, coaches, academies, event organizers, and the broader grappling community through membership services, competition opportunities, insurance programs, athlete safety initiatives, and organizational support."] },
-      { id: "disciplines", question: "What competition disciplines does USA Grappling support?", paragraphs: ["USA Grappling supports two distinct competition disciplines: Sport Jiu-Jitsu and Grappling. Both provide opportunities for domestic and international competition, national championships, and Team USA qualification through designated qualification and selection procedures.", "Specific competition formats, divisions, rules, and eligibility requirements depend on the applicable event."] },
+      { id: "about", question: "What is USA Grappling?", paragraphs: [`USA Grappling is a nonprofit national grappling federation dedicated to the growth, development, safety, and recognition of ${disciplineList} in the United States.`, "USA Grappling supports athletes, coaches, academies, event organizers, and the broader grappling community through membership services, competition opportunities, insurance programs, athlete safety initiatives, and organizational support."] },
+      { id: "disciplines", question: "What competition disciplines does USA Grappling support?", paragraphs: [disciplineStatement, "Specific competition formats, divisions, rules, and eligibility requirements depend on the applicable event. Team USA opportunities follow the announced qualification and selection processes for the relevant competition."] },
     ],
   },
   {
     id: "membership", title: "Membership and Benefits", cta: { label: "Become a Member", href: MEMBERSHIP_URL }, faqs: [
       { id: "join", question: "How do I become a member?", paragraphs: [`Visit ${MEMBERSHIP_URL}, select the appropriate membership category, complete the registration requirements, and submit payment.`] },
       { id: "pricing", question: "How much does membership cost?", paragraphs: [athleteBilling], bullets: [`Youth Athlete Membership: $${membershipPrices.youthAthlete} per year.`, `Adult Athlete Membership: $${membershipPrices.adultAthlete} per year.`, `Grappling Leader Membership: $${membershipPrices.grapplingLeader} per year.`, `Academy Charter: $${membershipPrices.academyCharter} per year.`, `Event Sanction: $${membershipPrices.eventSanction} per event.`] },
-      { id: "benefits", question: "What are the benefits of athlete membership?", paragraphs: ["Applicable athlete membership benefits include the opportunities and protections below. Insurance information is based on the supplied 2025–26 summary; contact USA Grappling to confirm current coverage.", "Membership does not guarantee insurance coverage, competition eligibility, or selection to Team USA."], bullets: ["Secondary sports accident insurance for eligible members and covered activities, subject to policy terms.", "Applicable general liability insurance protection.", "Access to applicable USA Grappling competition opportunities.", "Opportunities to pursue national and international competition in Sport Jiu-Jitsu and Grappling.", "Opportunities to qualify for Team USA through designated qualification processes.", "Membership in the national grappling community."] },
-      { id: "leader", question: "What is a Grappling Leader Membership?", paragraphs: [`Grappling Leader Membership costs $${membershipPrices.grapplingLeader} per year and supports coaches, instructors, and individuals involved in the development of Sport Jiu-Jitsu and Grappling. Applicable benefits include insurance protection subject to policy terms, organizational affiliation, and access to applicable USA Grappling programs and opportunities.`, "USA Grappling's approved membership guidance requires background checks and abuse prevention training. All coaches and officials must hold a current Grappling Leaders Card to participate in NCGA or USA Grappling events. See /coaches-officials for existing application opportunities.", `${generalContact} Confirm the applicable screening, education, and credentialing procedures for your role.`] },
+      { id: "benefits", question: "What are the benefits of athlete membership?", paragraphs: ["Applicable athlete membership benefits include the opportunities and protections below. Insurance information is based on the supplied 2025–26 summary; contact USA Grappling to confirm current coverage.", "Membership does not guarantee insurance coverage, competition eligibility, or selection to Team USA."], bullets: ["Secondary sports accident insurance for eligible members and covered activities, subject to policy terms.", "Applicable general liability insurance protection.", `Access to applicable USA Grappling competition opportunities in ${disciplineList}.`, "Opportunities to pursue national and international competition in Sport Jiu-Jitsu and Grappling.", "Opportunities to qualify for Team USA through designated qualification processes.", "Membership in the national grappling community."] },
+      { id: "leader", question: "What is a Grappling Leader Membership?", paragraphs: [`Grappling Leader Membership costs $${membershipPrices.grapplingLeader} per year and supports coaches, instructors, and individuals involved in the development of ${disciplineList}. Applicable benefits include insurance protection subject to policy terms, organizational affiliation, and access to applicable USA Grappling programs and opportunities.`, "USA Grappling's approved membership guidance requires background checks and abuse prevention training. All coaches and officials must hold a current Grappling Leaders Card to participate in NCGA or USA Grappling events. See /coaches-officials for existing application opportunities.", `${generalContact} Confirm the applicable screening, education, and credentialing procedures for your role.`] },
     ],
   },
   {
@@ -57,14 +58,14 @@ export const faqCategories: FaqCategory[] = [
   },
   {
     id: "academies", title: "Academy Charters", cta: { label: "Become a Chartered Academy", href: MEMBERSHIP_URL }, faqs: [
-      { id: "charter", question: "What is a USA Grappling Academy Charter?", paragraphs: [`An Academy Charter establishes an organizational affiliation between an eligible Sport Jiu-Jitsu or Grappling academy or club and USA Grappling. The annual Academy Charter fee is $${membershipPrices.academyCharter}.`] },
+      { id: "charter", question: "What is a USA Grappling Academy Charter?", paragraphs: [`An Academy Charter establishes an organizational affiliation between an eligible academy or club in ${disciplineList} and USA Grappling. The annual Academy Charter fee is $${membershipPrices.academyCharter}.`] },
       { id: "charter-benefits", question: "What are the benefits of becoming a Chartered Academy?", paragraphs: ["Applicable benefits include USA Grappling organizational affiliation, general liability insurance protection, and access to Certificate of Insurance requests, subject to policy requirements. Insurance information is based on the 2025–26 summary; confirm current coverage with USA Grappling.", `${generalContact} Confirm additional approved affiliation benefits and requirements.`] },
       { id: "individual-memberships", question: "Does an Academy Charter include individual athlete memberships?", paragraphs: ["An Academy Charter does not automatically provide individual athlete memberships. Individual memberships are separate from academy affiliation.", `${generalContact} Confirm the individual athlete and coach membership requirements that apply to your academy and activities.`] },
     ],
   },
   {
     id: "sanctioning", title: "Event Sanctioning", cta: { label: "Sanction Your Event", href: MEMBERSHIP_URL }, faqs: [
-      { id: "sanction", question: "What is USA Grappling event sanctioning?", paragraphs: [`Event sanctioning establishes a formal relationship between an eligible Sport Jiu-Jitsu or Grappling event and USA Grappling. The event sanction fee is $${membershipPrices.eventSanction} per event.`] },
+      { id: "sanction", question: "What is USA Grappling event sanctioning?", paragraphs: [`Event sanctioning establishes a formal relationship between an eligible event in ${disciplineList} and USA Grappling. The event sanction fee is $${membershipPrices.eventSanction} per event.`] },
       { id: "sanction-benefits", question: "What are the benefits of sanctioning an event?", paragraphs: ["Applicable benefits may include insurance protection, Certificate of Insurance requests, and organizational affiliation, subject to applicable sanctioning requirements and insurance conditions. Insurance information is based on the 2025–26 summary; confirm current coverage with USA Grappling.", `${generalContact} Confirm the services and requirements applicable to your event.`] },
       { id: "sanction-how", question: "How do I sanction an event?", paragraphs: [`Visit ${MEMBERSHIP_URL} or contact USA Grappling at ${CONTACT_EMAIL} or ${CONTACT_PHONE}. Event organizers should be prepared to provide event dates, location, organizer information, anticipated participation, and facility insurance requirements.`] },
       { id: "event-coverage", question: "Does sanctioning automatically cover everyone at my event?", paragraphs: ["Coverage depends on insurance policy terms, participant eligibility, membership requirements, and event compliance. Contact USA Grappling to confirm applicable requirements; sanctioning is not a guarantee of coverage for everyone at an event."] },
@@ -78,10 +79,11 @@ export const faqCategories: FaqCategory[] = [
     ],
   },
   {
-    id: "competitions", title: "Sport Jiu-Jitsu and Grappling Competitions", cta: { label: "View Competition Calendar", href: "/events" }, faqs: [
+    id: "competitions", title: "Competition Disciplines and Rules", cta: { label: "View Competition Calendar", href: "/events" }, faqs: [
       { id: "eligibility", question: "Who is eligible to compete?", paragraphs: ["Competition eligibility depends on the specific event's membership requirements, age divisions, weight categories, competition rules, and qualification criteria. Athletes should review official event information before registering. Membership alone does not guarantee competition eligibility."] },
       { id: "event-registration", question: "How do I register for events?", paragraphs: ["Review the USA Grappling competition calendar at /events and follow the registration link for the specific event. Registration platforms, rules, and eligibility requirements may vary by organizer. Preserve and use the official event-specific registration destination.", `USA Grappling membership registration is separate and is available at ${MEMBERSHIP_URL}. For account or registration technical issues, contact ${SUPPORT_EMAIL}.`] },
-      { id: "competition-rules", question: "Where can I find competition rules and uniform requirements?", paragraphs: ["Sport Jiu-Jitsu and Grappling are distinct competition disciplines. Review the official rules and equipment requirements supplied by the organizer for your event, division, and international federation. Physical gi uniform requirements may apply where specified by the event's rules."] },
+      { id: "competition-rules", question: "Where can I find competition rules and uniform requirements?", paragraphs: [`View the USA Grappling rules library at /rules for ${disciplineList}.`, rulesNotice, "Physical gi uniform requirements may apply where specified by the event's rules."] },
+      ...competitionDisciplines.map((discipline) => ({ id: `${discipline.id}-rules`, question: `What is ${discipline.name} and which rules apply?`, paragraphs: [discipline.description, ...(discipline.organization ? [discipline.organization] : []), discipline.rules, `${discipline.libraryLabel}: ${discipline.libraryUrl}`, `${discipline.downloadLabel} (${discipline.revision}; ${discipline.format}): ${discipline.rulebookUrl}`, ...(discipline.associationUrl ? [`Visit American Catch Wrestling Association: ${discipline.associationUrl}`] : [])] })),
     ],
   },
   {
@@ -131,7 +133,7 @@ export function faqSchema() {
 }
 
 export function faqMarkdown() {
-  const absolute = (text: string) => text.replace(/(?<![\w/:])\/(coaches-officials|world-team-petition|team-usa|collegiate|events)\b/g, "https://www.usa-grappling.com/$1");
+  const absolute = (text: string) => text.replace(/(?<![\w/:])\/(coaches-officials|world-team-petition|team-usa|collegiate|events|rules)\b/g, "https://www.usa-grappling.com/$1");
   return [
     `# ${faqTitle}`, `Public FAQ: ${FAQ_URL}`, `Knowledge base: https://www.usa-grappling.com${KNOWLEDGE_BASE_PATH}`,
     `## Insurance notice\n\n${insuranceDisclaimer}`,

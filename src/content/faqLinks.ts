@@ -1,7 +1,7 @@
 export interface TextPart { text: string; href?: string }
 
 export function faqTextParts(text: string): TextPart[] {
-  const pattern = /https?:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]{2,}|512-886-3151|\b911\b|\/(?:coaches-officials|world-team-petition|team-usa|collegiate|events)\b/g;
+  const pattern = /https?:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]{2,}|512-886-3151|\b911\b|\/(?:coaches-officials|world-team-petition|team-usa|collegiate|events|rules)\b/g;
   const parts: TextPart[] = [];
   let position = 0;
   for (const match of text.matchAll(pattern)) {

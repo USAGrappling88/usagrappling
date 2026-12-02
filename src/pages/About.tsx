@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Target, Users, Globe, Award } from "lucide-react";
+import { competitionDisciplines, disciplineStatement } from "@/content/disciplines";
 
 const MEMBERSHIP_URL = "https://usag.uventex.com/memberships";
 
@@ -53,8 +54,7 @@ const About = () => {
               Our Mission
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              USA Grappling is dedicated to developing and promoting the sport of grappling 
-              in the United States. We provide sanctioned competitions, support athlete development 
+              {disciplineStatement} We provide sanctioned competitions, support athlete development 
               at all levels, and represent American grapplers on the international stage.
             </p>
           </div>
@@ -62,6 +62,19 @@ const About = () => {
       </section>
 
       {/* Values */}
+      <section className="pb-16 bg-background">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <h2 className="font-display text-3xl font-bold text-foreground text-center mb-8">Three Official Competition Disciplines</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {competitionDisciplines.map((discipline) => <div key={discipline.id} className="border-t-4 border-accent pt-5">
+              <h3 className="font-display text-xl font-bold mb-3">{discipline.name}</h3>
+              <p className="text-muted-foreground leading-relaxed mb-5">{discipline.description}</p>
+              <Button asChild variant="outline"><a href={`/rules#${discipline.id}`}>{discipline.authority} Rules</a></Button>
+            </div>)}
+          </div>
+        </div>
+      </section>
+
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">

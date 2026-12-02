@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { FaqAnswer } from "@/components/membership/FaqAnswer";
 import { allFaqs, faqCategories, faqDescription, faqSchema, faqTitle, filterFaqCategories } from "@/content/faq";
 import { FAQ_URL, insuranceDisclaimer, MEMBERSHIP_URL, SUPPORT_EMAIL } from "@/content/membership";
+import { disciplineList } from "@/content/disciplines";
 
 const FAQ = () => {
   const [search, setSearch] = useState("");
@@ -30,7 +31,7 @@ const FAQ = () => {
     <section className="py-20 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground">
       <div className="container mx-auto px-4 max-w-3xl text-center">
         <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Frequently Asked Questions</h1>
-        <p className="text-primary-foreground/90 text-lg md:text-xl">Membership, benefits, insurance, and opportunities in Sport Jiu-Jitsu and Grappling.</p>
+        <p className="text-primary-foreground/90 text-lg md:text-xl">Membership, benefits, insurance, and opportunities in {disciplineList}.</p>
       </div>
     </section>
 

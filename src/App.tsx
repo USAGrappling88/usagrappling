@@ -21,6 +21,7 @@ import ResetPassword from "./pages/ResetPassword";
 import WorldTeamPetition from "./pages/WorldTeamPetition";
 import TeamUSA from "./pages/TeamUSA";
 import NotFound from "./pages/NotFound";
+import Rules from "./pages/Rules";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +42,7 @@ const App = () => (
             <Route path="/membership" element={<Membership />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/rules" element={<Rules />} />
             <Route path="/faq/index.html" element={<FAQ />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/news" element={<News />} />

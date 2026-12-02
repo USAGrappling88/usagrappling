@@ -12,15 +12,15 @@ The insurance information provided is a general summary of USA Grappling's 2025�
 
 ### What is USA Grappling?
 
-USA Grappling is a nonprofit national grappling federation dedicated to the growth, development, safety, and recognition of Sport Jiu-Jitsu and Grappling in the United States.
+USA Grappling is a nonprofit national grappling federation dedicated to the growth, development, safety, and recognition of Sport Jiu-Jitsu, Grappling, and Catch Wrestling in the United States.
 
 USA Grappling supports athletes, coaches, academies, event organizers, and the broader grappling community through membership services, competition opportunities, insurance programs, athlete safety initiatives, and organizational support.
 
 ### What competition disciplines does USA Grappling support?
 
-USA Grappling supports two distinct competition disciplines: Sport Jiu-Jitsu and Grappling. Both provide opportunities for domestic and international competition, national championships, and Team USA qualification through designated qualification and selection procedures.
+USA Grappling supports the development, promotion, and competition opportunities of three distinct disciplines: Sport Jiu-Jitsu, Grappling, and Catch Wrestling.
 
-Specific competition formats, divisions, rules, and eligibility requirements depend on the applicable event.
+Specific competition formats, divisions, rules, and eligibility requirements depend on the applicable event. Team USA opportunities follow the announced qualification and selection processes for the relevant competition.
 
 ## Membership and Benefits
 
@@ -46,14 +46,14 @@ Membership does not guarantee insurance coverage, competition eligibility, or se
 
 - Secondary sports accident insurance for eligible members and covered activities, subject to policy terms.
 - Applicable general liability insurance protection.
-- Access to applicable USA Grappling competition opportunities.
+- Access to applicable USA Grappling competition opportunities in Sport Jiu-Jitsu, Grappling, and Catch Wrestling.
 - Opportunities to pursue national and international competition in Sport Jiu-Jitsu and Grappling.
 - Opportunities to qualify for Team USA through designated qualification processes.
 - Membership in the national grappling community.
 
 ### What is a Grappling Leader Membership?
 
-Grappling Leader Membership costs $66 per year and supports coaches, instructors, and individuals involved in the development of Sport Jiu-Jitsu and Grappling. Applicable benefits include insurance protection subject to policy terms, organizational affiliation, and access to applicable USA Grappling programs and opportunities.
+Grappling Leader Membership costs $66 per year and supports coaches, instructors, and individuals involved in the development of Sport Jiu-Jitsu, Grappling, and Catch Wrestling. Applicable benefits include insurance protection subject to policy terms, organizational affiliation, and access to applicable USA Grappling programs and opportunities.
 
 USA Grappling's approved membership guidance requires background checks and abuse prevention training. All coaches and officials must hold a current Grappling Leaders Card to participate in NCGA or USA Grappling events. See https://www.usa-grappling.com/coaches-officials for existing application opportunities.
 
@@ -163,7 +163,7 @@ Contact USA Grappling: mailto:info@usagrappling.com
 
 ### What is a USA Grappling Academy Charter?
 
-An Academy Charter establishes an organizational affiliation between an eligible Sport Jiu-Jitsu or Grappling academy or club and USA Grappling. The annual Academy Charter fee is $115.
+An Academy Charter establishes an organizational affiliation between an eligible academy or club in Sport Jiu-Jitsu, Grappling, and Catch Wrestling and USA Grappling. The annual Academy Charter fee is $115.
 
 ### What are the benefits of becoming a Chartered Academy?
 
@@ -183,7 +183,7 @@ Become a Chartered Academy: https://usag.uventex.com/memberships
 
 ### What is USA Grappling event sanctioning?
 
-Event sanctioning establishes a formal relationship between an eligible Sport Jiu-Jitsu or Grappling event and USA Grappling. The event sanction fee is $115 per event.
+Event sanctioning establishes a formal relationship between an eligible event in Sport Jiu-Jitsu, Grappling, and Catch Wrestling and USA Grappling. The event sanction fee is $115 per event.
 
 ### What are the benefits of sanctioning an event?
 
@@ -219,7 +219,7 @@ Contact USA Grappling at info@usagrappling.com or 512-886-3151. Confirm the appr
 
 Contact USA Grappling at info@usagrappling.com or 512-886-3151 to request guidance regarding the appropriate reporting process. For an immediate emergency or threat to personal safety, call 911. This does not replace applicable mandatory reporting obligations.
 
-## Sport Jiu-Jitsu and Grappling Competitions
+## Competition Disciplines and Rules
 
 ### Who is eligible to compete?
 
@@ -233,7 +233,45 @@ USA Grappling membership registration is separate and is available at https://us
 
 ### Where can I find competition rules and uniform requirements?
 
-Sport Jiu-Jitsu and Grappling are distinct competition disciplines. Review the official rules and equipment requirements supplied by the organizer for your event, division, and international federation. Physical gi uniform requirements may apply where specified by the event's rules.
+View the USA Grappling rules library at https://www.usa-grappling.com/rules for Sport Jiu-Jitsu, Grappling, and Catch Wrestling.
+
+Review the official rules and equipment requirements for your specific event and division. Applicable rules, formats, and eligibility requirements may vary by organizer; consult the official federation libraries for updates.
+
+Physical gi uniform requirements may apply where specified by the event's rules.
+
+### What is Sport Jiu-Jitsu and which rules apply?
+
+Sport Jiu-Jitsu is a competitive martial art emphasizing takedowns, positional control, technical proficiency, and submissions.
+
+Rules and regulations are based on the applicable Sport Jiu-Jitsu International Federation (SJJIF) competition rules.
+
+View Official SJJIF Rules: https://www.sjjif.com/publicPages/pages?pagesType=rule_book
+
+Download Sport Jiu-Jitsu Rulebook (2026 Rulebook — June revision; PDF): https://files.sjjif.com/public/assets/2026%20SJJIF%20Rulebook_June%20Version.pdf
+
+### What is Grappling and which rules apply?
+
+Grappling is a competitive wrestling discipline emphasizing takedowns, positional control, and submission techniques.
+
+Competition rules are based on the applicable United World Wrestling (UWW) International Grappling Rules.
+
+View Official UWW Rules: https://uww.org/governance/grappling-rules
+
+Download Grappling Rulebook (International Grappling Rules — July 2026; PDF): https://cdn.uww.org/2026-08/grappling_rules_2026.pdf
+
+### What is Catch Wrestling and which rules apply?
+
+Catch Wrestling, historically known as catch-as-catch-can wrestling, is a competitive wrestling discipline combining takedowns, positional control, pins, and submissions.
+
+The American Catch Wrestling Association (ACWA), powered by USA Grappling, supports the development, promotion, and organization of competitive Catch Wrestling in the United States.
+
+Competition follows the applicable ACWA rules and regulations.
+
+View Official ACWA Rules: https://www.americancatchwrestling.com/#rules
+
+Download Catch Wrestling Rulebook (ACWA Full Rulebook; Word document): https://www.americancatchwrestling.com/ACWA_Rulebook.doc
+
+Visit American Catch Wrestling Association: https://www.americancatchwrestling.com/
 
 View Competition Calendar: https://www.usa-grappling.com/events
 
