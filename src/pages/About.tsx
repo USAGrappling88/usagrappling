@@ -108,12 +108,12 @@ const About = () => {
               <p>
                 USA Grappling sanctions competitions across the country, providing athletes with 
                 safe, well-organized events to test their skills. Our sanctioned events include 
-                accident medical insurance coverage for all registered members.
+                applicable secondary sports accident benefits for eligible members and covered activities, subject to policy terms. Contact USA Grappling to confirm current coverage.
               </p>
               <p>
                 We develop and certify coaches and officials, ensuring that our sport has the 
                 leadership it needs to grow. Our certification programs include background checks, 
-                SafeSport training, and comprehensive education.
+                abuse prevention training, and applicable education. Contact USA Grappling to confirm approved screening and training procedures for your role.
               </p>
               <p>
                 We select and support Team USA athletes who represent our country at world 

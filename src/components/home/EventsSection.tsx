@@ -1,3 +1,4 @@
+import { presentEvent } from "@/content/competition";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, MapPin, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ export function EventsSection() {
         .limit(6);
 
       if (error) throw error;
-      return data as Event[];
+      return (data as Event[]).map(presentEvent);
     },
   });
 

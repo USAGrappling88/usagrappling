@@ -1,27 +1,13 @@
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { faqPreview } from "@/content/faq";
+import { FaqAnswer } from "@/components/membership/FaqAnswer";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
-// Preview FAQs for homepage - full list will be on FAQ page
-const previewFaqs = [
-  {
-    question: "What does a USA Grappling membership include?",
-    answer: "Your membership includes accident medical insurance at all sanctioned events, eligibility to compete for Team USA at world championships, member discounts, and access to the entire USA Grappling community and events nationwide.",
-  },
-  {
-    question: "How do I register for events?",
-    answer: "All event registration is handled through Smoothcomp. Once you have an active USA Grappling membership, you can browse and register for sanctioned events across the country.",
-  },
-  {
-    question: "What age groups can compete?",
-    answer: "USA Grappling welcomes athletes of all ages. We have youth divisions starting from age 4 and adult divisions with no upper age limit. Masters divisions are available for competitors 30 and older.",
-  },
-];
 
 export function FAQPreviewSection() {
   return (
@@ -38,7 +24,7 @@ export function FAQPreviewSection() {
           </div>
 
           <Accordion type="single" collapsible className="space-y-4">
-            {previewFaqs.map((faq, index) => (
+            {faqPreview.map((faq, index) => (
               <AccordionItem 
                 key={index} 
                 value={`item-${index}`}
@@ -48,7 +34,7 @@ export function FAQPreviewSection() {
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">
-                  {faq.answer}
+                  <FaqAnswer entry={faq} />
                 </AccordionContent>
               </AccordionItem>
             ))}

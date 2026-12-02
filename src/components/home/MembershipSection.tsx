@@ -2,83 +2,7 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const MEMBERSHIP_URL = "https://usag.uventex.com/memberships";
-const YOUTH_ADULT_URL = "https://usag.uventex.com/events/event/337467";
-const GRAPPLING_LEADER_URL = "https://usag.uventex.com/events/event/337468";
-const ACADEMY_CHARTER_URL = "https://usag.uventex.com/events/event/337469";
-
-const memberships = [
-  {
-    title: "Youth Membership",
-    price: "$66",
-    period: "/year",
-    description: "For athletes under 18",
-    features: [
-      "Accident medical insurance",
-      "Compete at sanctioned events",
-      "Team USA eligibility",
-      "Member discounts",
-    ],
-    popular: false,
-    url: YOUTH_ADULT_URL,
-  },
-  {
-    title: "Adult Membership",
-    price: "$66",
-    period: "/year",
-    description: "For athletes 18 and older",
-    features: [
-      "Accident medical insurance",
-      "Compete at sanctioned events",
-      "Team USA eligibility",
-      "Member discounts",
-    ],
-    popular: true,
-    url: YOUTH_ADULT_URL,
-  },
-  {
-    title: "Grappling Leader",
-    price: "$66",
-    period: "/year",
-    description: "For coaches and officials",
-    features: [
-      "Coaching certification",
-      "Official training resources",
-      "Background check & abuse prevention training required",
-      "Liability coverage",
-    ],
-    popular: false,
-    url: GRAPPLING_LEADER_URL,
-  },
-  {
-    title: "Academy Charter",
-    price: "$115",
-    period: "/year",
-    description: "For gyms and academies",
-    features: [
-      "Academy listing",
-      "Event hosting rights",
-      "Group member discounts",
-      "Promotional materials",
-    ],
-    popular: false,
-    url: ACADEMY_CHARTER_URL,
-  },
-  {
-    title: "Event Sanction",
-    price: "$115",
-    period: "/event",
-    description: "For event organizers",
-    features: [
-      "Official event status",
-      "Insurance coverage",
-      "Ranking points",
-      "USAG promotion",
-    ],
-    popular: false,
-    url: MEMBERSHIP_URL,
-  },
-];
+import { athleteBilling, benefitDisclaimer, memberships } from "@/content/membership";
 
 export function MembershipSection() {
   return (
@@ -91,6 +15,7 @@ export function MembershipSection() {
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Choose the membership that fits your role in the grappling community.
           </p>
+          <p className="text-sm text-foreground max-w-2xl mx-auto mt-3">{athleteBilling}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
@@ -105,7 +30,7 @@ export function MembershipSection() {
                 </CardTitle>
                 <p className="text-muted-foreground text-sm">{membership.description}</p>
                 <div className="mt-4">
-                  <span className="text-3xl font-display font-bold text-foreground">{membership.price}</span>
+                  <span className="text-3xl font-display font-bold text-foreground">${membership.price}</span>
                   <span className="text-muted-foreground text-sm">{membership.period}</span>
                 </div>
               </CardHeader>
@@ -120,7 +45,7 @@ export function MembershipSection() {
                 </ul>
                 <Button 
                   asChild 
-                  className="w-full bg-primary hover:bg-primary/90 mt-auto"
+                  className="w-full h-auto min-h-10 whitespace-normal text-center bg-primary hover:bg-primary/90 mt-auto"
                 >
                   <a href={membership.url} target="_blank" rel="noopener noreferrer">
                     Get Started
@@ -130,6 +55,7 @@ export function MembershipSection() {
             </Card>
           ))}
         </div>
+        <p className="max-w-4xl mx-auto text-center text-sm text-muted-foreground mt-8 leading-relaxed">{benefitDisclaimer}</p>
       </div>
     </section>
   );

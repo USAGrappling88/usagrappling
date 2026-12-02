@@ -30,22 +30,22 @@ const TEMPLATES = [
   {
     id: "event_promo",
     label: "Event Promo",
-    text: "🥋 USA Grappling is hosting an upcoming event! Register now at usagrappling.com and compete at the highest level of sport jiu jitsu and grappling. Limited spots available — don't miss your chance to represent!",
+    text: "🥋 USA Grappling is hosting an upcoming event! Register now at usagrappling.com and compete at the highest level of Sport Jiu-Jitsu and Grappling. Limited spots available — don't miss your chance to represent!",
   },
   {
     id: "membership",
     label: "USAG/AAU Membership",
-    text: "🏆 Did you know a USA Grappling / AAU membership includes $1M liability insurance, access to sanctioned competitions, and exclusive athlete benefits? Join the national community today at usagrappling.com/membership",
+    text: "🏆 Did you know a USA Grappling membership offers applicable insurance benefits and Sport Jiu-Jitsu and Grappling competition opportunities, subject to eligibility and policy terms? Confirm current coverage with USA Grappling. Join the national community today at usagrappling.com/membership",
   },
   {
     id: "japan_qualifier",
     label: "Japan Qualifier",
-    text: "🇯🇵 Attention youth grapplers (U11–U17)! USA Grappling is hosting the Japan Open Qualifier. Win your division and earn a sponsored trip to compete in Japan as part of Team USA! SJJIF Rules · Gi only. Register at usagrappling.com",
+    text: "🇯🇵 Attention youth grapplers (U11–U17)! USA Grappling is hosting the Japan Open Qualifier. Win your division and earn a sponsored trip to compete in Japan as part of Team USA! SJJIF Rules · Sport Jiu-Jitsu only. Register at usagrappling.com",
   },
   {
     id: "general",
     label: "General Update",
-    text: "Stay connected with USA Grappling — the national governing body for sport jiu jitsu, grappling, and catch wrestling. Follow us for event updates, results, and athlete news.",
+    text: "Stay connected with USA Grappling — the national governing body for Sport Jiu-Jitsu and Grappling. Follow us for event updates, results, and athlete news.",
   },
 ];
 

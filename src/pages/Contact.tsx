@@ -49,6 +49,15 @@ const Contact = () => {
                       </div>
                     </div>
 
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0"><Mail className="w-5 h-5 text-primary-foreground" /></div>
+                      <div className="min-w-0">
+                        <h3 className="font-semibold text-foreground">Website & Account Technical Support</h3>
+                        <a href="mailto:support@uventex.com" className="text-primary hover:underline break-words">support@uventex.com</a>
+                        <p className="text-sm text-muted-foreground mt-1">Login, registration, payment processing, digital cards, and document upload issues. Never send passwords or complete payment card information.</p>
+                      </div>
+                    </div>
+
                     {/* Phone */}
                     <div className="flex items-start gap-4">
                       <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center shrink-0">

@@ -1,191 +1,92 @@
+import { useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { ChevronDown, Search, X } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-
-const MEMBERSHIP_URL = "https://usag.uventex.com/memberships";
-
-// FAQ data organized by category - user will provide actual content
-const faqCategories = [
-  {
-    title: "Membership",
-    faqs: [
-      {
-        question: "What does a USA Grappling membership include?",
-        answer: "Your membership includes accident medical insurance at all sanctioned events, eligibility to compete for Team USA at world championships, member discounts, and access to the entire USA Grappling community and events nationwide.",
-      },
-      {
-        question: "How much does a membership cost?",
-        answer: "Youth and Adult memberships are $66/year. Grappling Leader (coach/official) memberships are $66/year. Academy Charters are $115/year, and Event Sanctions are $115/event.",
-      },
-      {
-        question: "How do I renew my membership?",
-        answer: "Log in to your Smoothcomp account and navigate to your membership section to renew. You'll receive email reminders before your membership expires.",
-      },
-      {
-        question: "Can I get a refund on my membership?",
-        answer: "Memberships are non-refundable once processed. If you have special circumstances, please contact us to discuss your situation.",
-      },
-    ],
-  },
-  {
-    title: "Competition",
-    faqs: [
-      {
-        question: "How do I register for events?",
-        answer: "All event registration is handled through Smoothcomp. Once you have an active USA Grappling membership, you can browse and register for sanctioned events across the country.",
-      },
-      {
-        question: "What age groups can compete?",
-        answer: "USA Grappling welcomes athletes of all ages. We have youth divisions starting from age 4 and adult divisions with no upper age limit. Masters divisions are available for competitors 30 and older.",
-      },
-      {
-        question: "What grappling styles are included?",
-        answer: "USA Grappling sanctions events in No-Gi submission grappling, Gi grappling/BJJ, and other grappling formats. Check individual event listings for specific rulesets.",
-      },
-      {
-        question: "How do I qualify for Team USA?",
-        answer: "Team USA selection is based on performance at designated qualifier events and national championships. Active membership is required, and you must be a US citizen or meet residency requirements.",
-      },
-    ],
-  },
-  {
-    title: "Insurance & Coverage",
-    faqs: [
-      {
-        question: "What insurance coverage do I get as a member?",
-        answer: "Members receive accident medical insurance that covers injuries sustained at USA Grappling sanctioned events. This is secondary coverage that kicks in after your primary insurance.",
-      },
-      {
-        question: "How do I file an insurance claim?",
-        answer: "Contact USA Grappling directly after any injury at a sanctioned event. We'll provide you with the necessary forms and guide you through the claims process.",
-      },
-      {
-        question: "Are coaches covered by liability insurance?",
-        answer: "Yes, Grappling Leader members receive liability coverage when coaching at sanctioned events. This protects you from claims related to your coaching activities.",
-      },
-    ],
-  },
-  {
-    title: "Coaches & Officials",
-    faqs: [
-      {
-        question: "How do I become a certified coach?",
-        answer: "Start by obtaining a Grappling Leader membership, then complete the required certification courses. Background checks and SafeSport training are included in the process.",
-      },
-      {
-        question: "What are the referee certification requirements?",
-        answer: "Referees must complete our referee certification course, pass a rules exam, and officiate a minimum number of matches under supervision before receiving full certification.",
-      },
-      {
-        question: "Can I coach at events without certification?",
-        answer: "To corner athletes at USA Grappling sanctioned events, you must have an active Grappling Leader membership. Certification levels may be required for specific high-level competitions.",
-      },
-    ],
-  },
-  {
-    title: "Events & Sanctioning",
-    faqs: [
-      {
-        question: "How do I sanction an event with USA Grappling?",
-        answer: "Apply for an Event Sanction ($115) through Smoothcomp. Your event will receive official status, insurance coverage, and promotional support from USA Grappling.",
-      },
-      {
-        question: "What are the benefits of hosting a sanctioned event?",
-        answer: "Sanctioned events receive insurance coverage, official ranking points, listing on our event calendar, and association with the USA Grappling brand. Athletes prefer competing at sanctioned events for the coverage and credibility.",
-      },
-      {
-        question: "How far in advance should I apply for sanctioning?",
-        answer: "We recommend applying at least 30 days before your event to ensure processing time and maximum promotional exposure.",
-      },
-    ],
-  },
-];
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { FaqAnswer } from "@/components/membership/FaqAnswer";
+import { allFaqs, faqCategories, faqDescription, faqSchema, faqTitle, filterFaqCategories } from "@/content/faq";
+import { FAQ_URL, insuranceDisclaimer, MEMBERSHIP_URL, SUPPORT_EMAIL } from "@/content/membership";
 
 const FAQ = () => {
-  return (
-    <Layout>
-      {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Frequently Asked Questions
-            </h1>
-            <p className="text-primary-foreground/90 text-lg md:text-xl">
-              Find answers to common questions about USA Grappling membership, 
-              events, and more.
-            </p>
-          </div>
-        </div>
-      </section>
+  const [search, setSearch] = useState("");
+  const [categoryId, setCategoryId] = useState("all");
+  const categories = filterFaqCategories(search, categoryId);
+  const resultCount = categories.reduce((count, category) => count + category.faqs.length, 0);
 
-      {/* FAQ Sections */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto space-y-12">
-            {faqCategories.map((category) => (
-              <div key={category.title}>
-                <h2 className="font-display text-2xl font-bold text-foreground mb-6 flex items-center gap-3">
-                  <span className="w-1 h-8 bg-accent rounded-full" />
-                  {category.title}
-                </h2>
-                
-                <Accordion type="single" collapsible className="space-y-4">
-                  {category.faqs.map((faq, index) => (
-                    <AccordionItem 
-                      key={index} 
-                      value={`${category.title}-${index}`}
-                      className="bg-card border border-border rounded-lg px-6"
-                    >
-                      <AccordionTrigger className="text-left font-display font-semibold text-foreground hover:no-underline">
-                        {faq.question}
-                      </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
-                        {faq.answer}
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+  return <Layout>
+    <Helmet>
+      <title>{faqTitle} | USA Grappling</title>
+      <meta name="description" content={faqDescription} />
+      <link rel="canonical" href={FAQ_URL} />
+      <meta property="og:title" content={`${faqTitle} | USA Grappling`} />
+      <meta property="og:description" content={faqDescription} />
+      <meta property="og:url" content={FAQ_URL} />
+      <meta name="twitter:title" content={`${faqTitle} | USA Grappling`} />
+      <meta name="twitter:description" content={faqDescription} />
+      <script type="application/ld+json">{JSON.stringify(faqSchema()).replace(/</g, "\\u003c")}</script>
+    </Helmet>
+    <section className="py-20 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground">
+      <div className="container mx-auto px-4 max-w-3xl text-center">
+        <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Frequently Asked Questions</h1>
+        <p className="text-primary-foreground/90 text-lg md:text-xl">Membership, benefits, insurance, and opportunities in Sport Jiu-Jitsu and Grappling.</p>
+      </div>
+    </section>
 
-      {/* Still Have Questions */}
-      <section className="py-20 bg-secondary">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="font-display text-3xl font-bold text-foreground mb-4">
-              Still Have Questions?
-            </h2>
-            <p className="text-muted-foreground mb-8">
-              Can't find what you're looking for? Our team is here to help.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild className="bg-primary hover:bg-primary/90">
-                <a href="/contact">Contact Us</a>
-              </Button>
-              <Button 
-                asChild 
-                variant="outline" 
-                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-              >
-                <a href={MEMBERSHIP_URL} target="_blank" rel="noopener noreferrer">
-                  Visit Smoothcomp
-                </a>
-              </Button>
+    <section className="py-12 md:py-20 bg-background">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <div className="relative mb-8 max-w-3xl">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" aria-hidden="true" />
+          <Input aria-label="Search frequently asked questions" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search membership, insurance, competitions…" className="pl-10 pr-12 h-12" />
+          {search && <Button variant="ghost" size="icon" aria-label="Clear search" title="Clear search" onClick={() => setSearch("")} className="absolute right-1 top-1"><X className="h-4 w-4" /></Button>}
+        </div>
+        <div className="lg:hidden mb-6">
+          <Select value={categoryId} onValueChange={setCategoryId}>
+            <SelectTrigger aria-label="FAQ category" className="h-auto min-h-11 text-left [&>span]:whitespace-normal"><SelectValue /></SelectTrigger>
+            <SelectContent><SelectItem value="all">All categories</SelectItem>{faqCategories.map((category) => <SelectItem key={category.id} value={category.id}>{category.title}</SelectItem>)}</SelectContent>
+          </Select>
+        </div>
+        <div className="grid lg:grid-cols-[240px_minmax(0,1fr)] gap-8 lg:gap-12">
+          <aside className="hidden lg:block">
+            <nav aria-label="FAQ categories" className="sticky top-28 space-y-1">
+              <Button variant={categoryId === "all" ? "secondary" : "ghost"} onClick={() => setCategoryId("all")} aria-pressed={categoryId === "all"} className="w-full justify-start">All categories</Button>
+              {faqCategories.map((category) => <Button key={category.id} variant={categoryId === category.id ? "secondary" : "ghost"} aria-pressed={categoryId === category.id} onClick={() => setCategoryId(category.id)} className="w-full h-auto py-3 justify-start whitespace-normal text-left leading-relaxed">{category.title}</Button>)}
+            </nav>
+          </aside>
+          <div className="min-w-0">
+            <p className="text-sm text-muted-foreground mb-6" role="status" aria-live="polite">{resultCount} of {allFaqs.length} questions</p>
+            <aside aria-label="Insurance notice" className="bg-secondary border-l-4 border-accent p-5 mb-10">
+              <h2 className="font-display text-lg mb-2">Insurance information: 2025–26</h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">{insuranceDisclaimer}</p>
+            </aside>
+            <div className="space-y-12">
+              {categories.map((category) => <section key={category.id} id={category.id} className="scroll-mt-28" aria-labelledby={`heading-${category.id}`}>
+                <h2 id={`heading-${category.id}`} className="font-display text-2xl text-foreground mb-6 flex items-start gap-3"><span className="w-1 h-8 bg-accent rounded-full shrink-0" aria-hidden="true" />{category.title}</h2>
+                <div className="space-y-3">
+                  {category.faqs.map((entry) => <details key={entry.id} id={`faq-${entry.id}`} className="group bg-card border border-border rounded-lg px-5 md:px-6">
+                    <summary className="flex items-center gap-4 justify-between py-5 cursor-pointer list-none font-display font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                      <span>{entry.question}</span><ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+                    </summary>
+                    <div className="pb-5 text-sm"><FaqAnswer entry={entry} /></div>
+                  </details>)}
+                </div>
+                {category.cta && <Button asChild className="mt-6 h-auto min-h-10 whitespace-normal text-center"><a href={category.cta.href} {...(category.cta.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{category.cta.label}</a></Button>}
+              </section>)}
+              {categories.length === 0 && <div className="py-8 text-center"><h2 className="font-display text-xl mb-3">No matching questions</h2><Button variant="outline" onClick={() => { setSearch(""); setCategoryId("all"); }}>Reset search</Button></div>}
             </div>
           </div>
         </div>
-      </section>
-    </Layout>
-  );
+      </div>
+    </section>
+    <section className="py-20 bg-secondary">
+      <div className="container mx-auto px-4 max-w-2xl text-center">
+        <h2 className="font-display text-3xl text-foreground mb-4">Still Have Questions?</h2>
+        <p className="text-muted-foreground mb-8">Contact USA Grappling for membership benefits, insurance, or competition inquiries. For website and account technical issues, email <a href={`mailto:${SUPPORT_EMAIL}`} className="text-primary underline">{SUPPORT_EMAIL}</a>.</p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center"><Button asChild><a href="/contact">Contact USA Grappling</a></Button><Button asChild variant="outline"><a href={MEMBERSHIP_URL} target="_blank" rel="noopener noreferrer">Become a Member</a></Button></div>
+      </div>
+    </section>
+  </Layout>;
 };
 
 export default FAQ;

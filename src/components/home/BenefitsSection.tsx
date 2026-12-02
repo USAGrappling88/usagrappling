@@ -5,17 +5,17 @@ const benefits = [
   {
     icon: Shield,
     title: "You're Covered",
-    description: "Accident medical insurance for all sanctioned events. Train and compete with confidence knowing you're protected.",
+    description: "Secondary sports accident benefits for eligible members and covered activities, subject to policy terms. Confirm current coverage with USA Grappling.",
   },
   {
     icon: Heart,
     title: "Peace of Mind",
-    description: "Liability coverage for event organizers and coaches. Focus on the sport while we handle the protection.",
+    description: "Applicable general liability protection for eligible coaches and organizers, subject to policy requirements.",
   },
   {
     icon: Globe,
     title: "Represent Team USA",
-    description: "Compete for a spot on the World Championship team. Represent your country on the international stage.",
+    description: "Pursue Team USA opportunities in Sport Jiu-Jitsu and Grappling through designated qualification processes. Membership does not guarantee selection.",
   },
 ];
 

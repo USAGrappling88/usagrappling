@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { competitionLabel } from "@/content/competition";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -105,7 +106,7 @@ export const WorldTeamPanel = () => {
     };
     const csv = [
       headers.join(","),
-      ...filtered.map((row) => headers.map((h) => escape(row[h])).join(",")),
+      ...filtered.map((row) => headers.map((h) => escape(h === "competition_type" ? competitionLabel(row[h]) : row[h])).join(",")),
     ].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -173,7 +174,7 @@ export const WorldTeamPanel = () => {
                 <TableRow key={p.id}>
                   <TableCell className="font-medium">{p.first_name} {p.last_name}</TableCell>
                   <TableCell>{p.style}</TableCell>
-                  <TableCell>{p.competition_type}</TableCell>
+                  <TableCell>{competitionLabel(p.competition_type)}</TableCell>
                   <TableCell>{p.competition_weight_kg}</TableCell>
                   <TableCell>{p.self_fund ? "Yes" : "No"}</TableCell>
                   <TableCell>
@@ -208,7 +209,7 @@ export const WorldTeamPanel = () => {
                 <div><span className="font-medium text-muted-foreground">Weight:</span> {selected.competition_weight_kg} kg</div>
                 <div><span className="font-medium text-muted-foreground">Belt:</span> {selected.belt_ranking || "N/A"}</div>
                 <div><span className="font-medium text-muted-foreground">Style:</span> {selected.style}</div>
-                <div><span className="font-medium text-muted-foreground">Type:</span> {selected.competition_type}</div>
+                <div><span className="font-medium text-muted-foreground">Type:</span> {competitionLabel(selected.competition_type)}</div>
                 <div><span className="font-medium text-muted-foreground">Self Fund:</span> {selected.self_fund ? "Yes" : "No"}</div>
               </div>
               {selected.notable_accomplishments && (

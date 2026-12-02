@@ -58,19 +58,19 @@ const TEMPLATES = [
     id: "event_promo",
     label: "Event Promo",
     subject: "USA Grappling — Upcoming Event in Your Area",
-    text: "Hey! USA Grappling is hosting an upcoming event and we'd love to have your athletes compete. We're the national governing body for sport jiu jitsu and grappling, running SJJIF-sanctioned events nationwide.\n\nCheck out registration at usagrappling.com — happy to answer any questions!",
+    text: "Hey! USA Grappling is hosting an upcoming event and we'd love to have your athletes compete. We're the national governing body for Sport Jiu-Jitsu and Grappling, running SJJIF-sanctioned events nationwide.\n\nCheck out registration at usagrappling.com — happy to answer any questions!",
   },
   {
     id: "membership",
     label: "USAG/AAU Membership",
     subject: "USAG / AAU Membership Benefits for Your Gym",
-    text: "Hi! USA Grappling / AAU memberships include $1M liability insurance, access to sanctioned competitions, and exclusive athlete benefits — all under one national umbrella.\n\nWe'd love to partner with your gym. Learn more at usagrappling.com or reply here and let's connect!",
+    text: "Hi! USA Grappling memberships offer applicable insurance benefits and Sport Jiu-Jitsu and Grappling competition opportunities, subject to eligibility and policy terms. Confirm current coverage with USA Grappling.\n\nWe'd love to partner with your gym. Learn more at usagrappling.com or reply here and let's connect!",
   },
   {
     id: "japan_qualifier",
     label: "Japan Qualifier",
     subject: "Win a Sponsored Trip to Japan — USA Grappling Youth Qualifier",
-    text: "Attention youth athletes and coaches! USA Grappling is hosting the Japan Open Qualifier for U11–U17 divisions.\n\nWin your division = Team USA selection + sponsored trip to compete in Japan.\nGi only · SJJIF Rules · Register at usagrappling.com",
+    text: "Attention youth athletes and coaches! USA Grappling is hosting the Japan Open Qualifier for U11–U17 divisions.\n\nWin your division = Team USA selection + sponsored trip to compete in Japan.\nSport Jiu-Jitsu only · SJJIF Rules · Register at usagrappling.com",
   },
   {
     id: "producer",

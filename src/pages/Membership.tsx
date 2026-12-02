@@ -3,81 +3,22 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, ExternalLink } from "lucide-react";
 
-const MEMBERSHIP_URL = "https://usag.uventex.com/memberships";
-const YOUTH_ADULT_URL = "https://usag.uventex.com/events/event/337467";
-const GRAPPLING_LEADER_URL = "https://usag.uventex.com/events/event/337468";
-const ACADEMY_CHARTER_URL = "https://usag.uventex.com/events/event/337469";
+import { Helmet } from "react-helmet-async";
+import { athleteBilling, benefitDisclaimer, insuranceDisclaimer, MEMBERSHIP_URL, memberships } from "@/content/membership";
 
 const membershipTypes = [
-  {
-    title: "Athlete Membership",
-    price: "$66",
-    period: "/year",
-    description: "For competitors of all ages and skill levels.",
-    features: [
-      "Accident medical insurance at sanctioned events",
-      "Eligibility for Team USA selection",
-      "Member discounts on events and merchandise",
-      "Access to the USA Grappling community",
-      "Competition ranking and results tracking",
-    ],
-    cta: "Join as Athlete",
-    popular: true,
-    url: YOUTH_ADULT_URL,
-  },
-  {
-    title: "Grappling Leader",
-    price: "$66",
-    period: "/year",
-    description: "For coaches and officials.",
-    features: [
-      "Liability insurance coverage",
-      "Background check verification",
-      "SafeSport training access",
-      "Coach/referee certification pathways",
-      "Event officiating opportunities",
-    ],
-    cta: "Join as Leader",
-    popular: false,
-    url: GRAPPLING_LEADER_URL,
-  },
-  {
-    title: "Academy Charter",
-    price: "$115",
-    period: "/year",
-    description: "For gyms and training facilities.",
-    features: [
-      "Official USA Grappling affiliation",
-      "Academy listing and promotion",
-      "Event hosting support",
-      "Member recruitment tools",
-      "USA Grappling branding rights",
-    ],
-    cta: "Charter Your Academy",
-    popular: false,
-    url: ACADEMY_CHARTER_URL,
-  },
-  {
-    title: "Event Sanction",
-    price: "$115",
-    period: "/event",
-    description: "For event organizers.",
-    features: [
-      "Official sanctioned event status",
-      "Insurance coverage for participants",
-      "Event calendar listing",
-      "Promotional support",
-      "Results and ranking integration",
-    ],
-    cta: "Sanction Your Event",
-    popular: false,
-    url: MEMBERSHIP_URL,
-  },
+  { ...memberships[0], title: "Athlete Membership", description: `Youth and Adult memberships: $${memberships[0].price} each per year.`, popular: true, cta: "Join as Athlete" },
+  ...memberships.slice(2),
 ];
 
 const Membership = () => {
   return (
     <Layout>
+      <Helmet>
+        <title>Membership and Benefits | USA Grappling</title>
+        <meta name="description" content="Youth Athlete, Adult Athlete, and Grappling Leader memberships are $66 per year. Academy Charters are $115 per year; event sanctioning is $115 per event." />
+        <link rel="canonical" href="https://www.usa-grappling.com/membership" />
+      </Helmet>
       {/* Hero */}
       <section className="py-20 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground">
         <div className="container mx-auto px-4">
@@ -87,7 +28,7 @@ const Membership = () => {
             </h1>
             <p className="text-primary-foreground/90 text-lg md:text-xl">
               Join the USA Grappling community and get access to sanctioned events, 
-              insurance coverage, and Team USA opportunities.
+              applicable insurance benefits, and Team USA qualification opportunities in Sport Jiu-Jitsu and Grappling.
             </p>
           </div>
         </div>
@@ -110,7 +51,7 @@ const Membership = () => {
                 <CardHeader className="text-center pb-4">
                   <CardTitle className="font-display text-xl">{type.title}</CardTitle>
                   <div className="mt-4">
-                    <span className="text-4xl font-bold text-foreground">{type.price}</span>
+                    <span className="text-4xl font-bold text-foreground">${type.price}</span>
                     <span className="text-muted-foreground">{type.period}</span>
                   </div>
                   <p className="text-muted-foreground text-sm mt-2">{type.description}</p>
@@ -126,7 +67,7 @@ const Membership = () => {
                   </ul>
                   <Button 
                     asChild 
-                    className={`w-full ${type.popular ? 'bg-accent hover:bg-accent/90 text-accent-foreground' : 'bg-primary hover:bg-primary/90'}`}
+                    className={`w-full h-auto min-h-10 whitespace-normal text-center ${type.popular ? 'bg-accent hover:bg-accent/90 text-accent-foreground' : 'bg-primary hover:bg-primary/90'}`}
                   >
                     <a href={type.url} target="_blank" rel="noopener noreferrer">
                       {type.cta}
@@ -136,6 +77,26 @@ const Membership = () => {
                 </CardContent>
               </Card>
             ))}
+          </div>
+          <div className="max-w-4xl mx-auto mt-10 text-center space-y-3">
+            <p className="font-semibold text-foreground">{athleteBilling}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">{benefitDisclaimer}</p>
+            <Button asChild variant="outline" className="mt-3"><a href="/faq">Membership FAQ</a></Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-12 bg-background">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <aside className="border-l-4 border-accent bg-secondary p-6">
+            <h2 className="font-display text-xl mb-3">Insurance and member protection</h2>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-4">{insuranceDisclaimer}</p>
+            <a href="/faq#insurance" className="text-primary underline">Insurance limits, eligibility, and claims</a>
+          </aside>
+          <div className="mt-8 space-y-3 text-muted-foreground leading-relaxed">
+            <p>Individual memberships are separate from an Academy Charter. Sanctioning does not automatically cover everyone at an event; eligibility, membership requirements, policy terms, and event compliance apply.</p>
+            <p>Grappling Leaders must complete the required background check and abuse prevention training. Confirm screening, education, and credentialing procedures with USA Grappling.</p>
+            <p>Review your account for membership expiration and renewal dates. For refund or automatic renewal questions, contact USA Grappling; for website or account technical issues, email <a href="mailto:support@uventex.com" className="text-primary underline">support@uventex.com</a>.</p>
           </div>
         </div>
       </section>

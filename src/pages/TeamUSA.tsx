@@ -20,7 +20,7 @@ const TeamUSA = () => {
             Represent the United States. Compete on the World Stage.
           </p>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
-            USA Grappling fields National Teams in both No-Gi (UWW Grappling) and Gi (SJJIF) competition, providing athletes with a direct pathway to represent the United States at the highest levels of international grappling.
+            USA Grappling fields National Teams in both Grappling (UWW Grappling) and Sport Jiu-Jitsu (SJJIF) competition, providing athletes with a direct pathway to represent the United States at the highest levels of international grappling.
           </p>
           <p className="text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
             Athletes earn their position through official qualifying events. Winners secure a place on Team USA with funded opportunities available. Athletes may also petition for non-funded roster spots.
@@ -46,13 +46,13 @@ const TeamUSA = () => {
                   <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center">
                     <Globe className="h-6 w-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold">No-Gi National Team (UWW Grappling)</h3>
+                  <h3 className="text-xl font-bold">Grappling National Team (UWW Grappling)</h3>
                 </div>
                 <p className="text-muted-foreground mb-4">Competes at the UWW Grappling World Championships</p>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-blue-600" /> October 2026</div>
                   <div className="flex items-center gap-2"><MapPin className="h-4 w-4 text-blue-600" /> To Be Announced (currently scheduled for Manama, Bahrain)</div>
-                  <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-blue-600" /> Ruleset: UWW Grappling (No-Gi)</div>
+                  <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-blue-600" /> Ruleset: UWW Grappling</div>
                 </div>
               </CardContent>
             </Card>
@@ -63,13 +63,13 @@ const TeamUSA = () => {
                   <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center">
                     <Globe className="h-6 w-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold">Gi Youth National Team (SJJIF)</h3>
+                  <h3 className="text-xl font-bold">Sport Jiu-Jitsu Youth National Team (SJJIF)</h3>
                 </div>
                 <p className="text-muted-foreground mb-4">Competes at the SJJIF World Championship</p>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-red-600" /> September 3–6, 2026</div>
                   <div className="flex items-center gap-2"><MapPin className="h-4 w-4 text-red-600" /> Japan</div>
-                  <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-red-600" /> Ruleset: Gi (SJJIF format)</div>
+                  <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-red-600" /> Ruleset: Sport Jiu-Jitsu (SJJIF format)</div>
                 </div>
               </CardContent>
             </Card>
@@ -90,7 +90,7 @@ const TeamUSA = () => {
                   <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-yellow-600" /> September 3, 2026 — Japan</div>
                   <div className="flex items-center gap-2"><MapPin className="h-4 w-4 text-yellow-600" /> Japan</div>
                   <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-yellow-600" /> Ruleset: SJJIF (Sport Jiu Jitsu International Federation)</div>
-                  <div className="flex items-center gap-2"><Dices className="h-4 w-4 text-yellow-600" /> Dice-Roll Format: Gi & No-Gi</div>
+                  <div className="flex items-center gap-2"><Dices className="h-4 w-4 text-yellow-600" /> Dice-Roll Format: Sport Jiu-Jitsu & Grappling</div>
                 </div>
               </CardContent>
             </Card>
@@ -103,10 +103,10 @@ const TeamUSA = () => {
         <div className="container mx-auto px-4 max-w-5xl">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">How to Make Team USA</h2>
 
-          {/* No-Gi Trials */}
+          {/* Grappling Trials */}
           <div className="mb-12">
             <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-              <Trophy className="h-6 w-6 text-blue-600" /> No-Gi World Team Trials (UWW)
+              <Trophy className="h-6 w-6 text-blue-600" /> Grappling World Team Trials (UWW)
             </h3>
             <Card>
               <CardContent className="p-8">
@@ -123,10 +123,10 @@ const TeamUSA = () => {
             </Card>
           </div>
 
-          {/* Gi Qualifiers */}
+          {/* Sport Jiu-Jitsu Qualifiers */}
           <div className="mb-12">
             <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-              <Trophy className="h-6 w-6 text-red-600" /> Gi National Qualifiers (SJJIF Pathway)
+              <Trophy className="h-6 w-6 text-red-600" /> Sport Jiu-Jitsu National Qualifiers (SJJIF Pathway)
             </h3>
             <Card>
               <CardContent className="p-8">
@@ -147,16 +147,16 @@ const TeamUSA = () => {
               <Card className="border-l-4 border-l-blue-600">
                 <CardContent className="p-6">
                   <Badge className="mb-3 bg-blue-600 text-white border-none">Phase 1</Badge>
-                  <h4 className="font-bold text-lg mb-2">Gi Trials (Challenger Bracket)</h4>
+                  <h4 className="font-bold text-lg mb-2">Sport Jiu-Jitsu Trials (Challenger Bracket)</h4>
                   <p className="text-sm text-muted-foreground mb-1"><strong>Format:</strong> Single elimination</p>
-                  <p className="text-sm text-muted-foreground"><strong>Goal:</strong> Determine the Gi Trials Champion for each weight class</p>
+                  <p className="text-sm text-muted-foreground"><strong>Goal:</strong> Determine the Sport Jiu-Jitsu Trials Champion for each weight class</p>
                 </CardContent>
               </Card>
               <Card className="border-l-4 border-l-red-600">
                 <CardContent className="p-6">
                   <Badge className="mb-3 bg-red-600 text-white border-none">Phase 2</Badge>
                   <h4 className="font-bold text-lg mb-2">Final X (Championship Match)</h4>
-                  <p className="text-sm text-muted-foreground mb-1"><strong>Matchup:</strong> No-Gi Trials Winner vs. Gi Trials Winner</p>
+                  <p className="text-sm text-muted-foreground mb-1"><strong>Matchup:</strong> Grappling Trials Winner vs. Sport Jiu-Jitsu Trials Winner</p>
                   <p className="text-sm text-muted-foreground"><strong>Outcome:</strong> Winner earns the official Team USA position</p>
                 </CardContent>
               </Card>
@@ -165,8 +165,8 @@ const TeamUSA = () => {
               <CardContent className="p-6">
                 <h4 className="font-bold mb-3">Scenarios</h4>
                 <div className="space-y-2 text-sm text-muted-foreground">
-                  <p><strong>Scenario A:</strong> If the No-Gi winner is present, they advance directly to the Final X</p>
-                  <p><strong>Scenario B:</strong> If the No-Gi winner is not present or the spot is vacant, Gi finalists compete for the Team USA position</p>
+                  <p><strong>Scenario A:</strong> If the Grappling winner is present, they advance directly to the Final X</p>
+                  <p><strong>Scenario B:</strong> If the Grappling winner is not present or the spot is vacant, Sport Jiu-Jitsu finalists compete for the Team USA position</p>
                 </div>
               </CardContent>
             </Card>
@@ -185,7 +185,7 @@ const TeamUSA = () => {
                 <h4 className="font-bold text-lg mb-4">I. Athlete Eligibility & Mandatory Requirements</h4>
                 <div className="space-y-3 text-sm text-muted-foreground">
                   <p><strong>Rank:</strong> Applicants must hold a verified Black Belt in Brazilian Jiu-Jitsu.</p>
-                  <p><strong>Versatility:</strong> Must be proficient in both Gi and No-Gi (Dice-roll format).</p>
+                  <p><strong>Versatility:</strong> Must be proficient in both Sport Jiu-Jitsu and Grappling (Dice-roll format).</p>
                   <p><strong>Documentation:</strong> Must possess a valid U.S. Passport (valid 6 months past Oct 2026).</p>
                   <p><strong>Licensing:</strong> Must be eligible for SJJIF/ASJJF individual athlete membership.</p>
                 </div>
@@ -205,8 +205,8 @@ const TeamUSA = () => {
                   </h5>
                   <p className="text-sm text-muted-foreground mb-2">Immediately prior to each match, a dice roll will determine the uniform:</p>
                   <ul className="text-sm text-muted-foreground space-y-1 ml-4">
-                    <li>• <strong>Even:</strong> Gi Match</li>
-                    <li>• <strong>Odd:</strong> No-Gi Match</li>
+                    <li>• <strong>Even:</strong> Sport Jiu-Jitsu Match</li>
+                    <li>• <strong>Odd:</strong> Grappling Match</li>
                   </ul>
                 </div>
                 <h5 className="font-semibold mb-3">Weight Divisions</h5>
@@ -229,7 +229,7 @@ const TeamUSA = () => {
                     { label: "Team Entry Fee", detail: "$2,500 (Covered by USA Grappling)" },
                     { label: "Individual Costs", detail: "All registration and international licensing fees" },
                     { label: "Logistics", detail: "Round-trip international airfare stipend, hotel accommodations, and daily food stipend" },
-                    { label: "Uniforms", detail: "Custom Team USA Gi and No-Gi competition kits" },
+                    { label: "Uniforms", detail: "Custom Team USA gi uniforms and Grappling competition kits" },
                   ].map((item, i) => (
                     <div key={i} className="p-3 bg-green-50 dark:bg-green-950/20 rounded-lg">
                       <p className="font-semibold">{item.label}</p>
@@ -283,7 +283,7 @@ const TeamUSA = () => {
                 <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground ml-2">
                   <li>UWW Grappling Worlds Medalist</li>
                   <li>Returning USA Grappling Team Members</li>
-                  <li>ADCC Adult/Youth Worlds Medalist and/or IBJJF World Champion Gi/No Gi (Juveniles/Adults) / Pan Kids Champion Gi/No Gi (Kids)</li>
+                  <li>ADCC Adult/Youth Worlds Medalist and/or IBJJF World Champion Sport Jiu-Jitsu/Grappling (Juveniles/Adults) / Pan Kids Champion Sport Jiu-Jitsu/Grappling (Kids)</li>
                   <li>N. American ADCC Adult/Youth Trials Medalist</li>
                   <li>ADCC Adult/Youth Worlds Invitee (2024 & 2026)</li>
                   <li>IBJJF Worlds/Pan Kids Medalist</li>
@@ -306,7 +306,7 @@ const TeamUSA = () => {
                   <li>Trials Silver Medalist (UWW and/or SJJIF trials silver medalist electing to self-fund for UWW and/or SJJIF world championships)</li>
                   <li>UWW Grappling Worlds Medalist</li>
                   <li>Returning USA Grappling Team Members</li>
-                  <li>ADCC Adult/Youth Worlds Medalist and/or IBJJF World Champion Gi/No Gi (Juveniles/Adults) / Pan Kids Champion Gi/No Gi (Kids)</li>
+                  <li>ADCC Adult/Youth Worlds Medalist and/or IBJJF World Champion Sport Jiu-Jitsu/Grappling (Juveniles/Adults) / Pan Kids Champion Sport Jiu-Jitsu/Grappling (Kids)</li>
                   <li>N. American ADCC Adult/Youth Trials Medalist</li>
                   <li>ADCC Adult/Youth Worlds Invitee (2024 & 2026)</li>
                   <li>IBJJF Worlds/Pan Kids Medalist</li>

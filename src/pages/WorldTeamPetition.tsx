@@ -221,9 +221,9 @@ const WorldTeamPetition = () => {
                   <Select value={form.competition_type} onValueChange={(v) => update("competition_type", v)}>
                     <SelectTrigger><SelectValue placeholder="Select type" /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Gi">Gi</SelectItem>
-                      <SelectItem value="Nogi">Nogi</SelectItem>
-                      <SelectItem value="Both">Both</SelectItem>
+                      <SelectItem value="Gi">Sport Jiu-Jitsu</SelectItem>
+                      <SelectItem value="Nogi">Grappling</SelectItem>
+                      <SelectItem value="Both">Sport Jiu-Jitsu and Grappling</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

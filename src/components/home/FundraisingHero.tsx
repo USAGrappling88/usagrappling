@@ -12,7 +12,7 @@ const destinations = [
   {
     flag: "🇯🇵",
     country: "Japan",
-    event: "SJJIF Gi World Championship",
+    event: "SJJIF Sport Jiu-Jitsu World Championship",
   },
 ];
 

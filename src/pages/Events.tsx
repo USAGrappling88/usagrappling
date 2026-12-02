@@ -1,3 +1,4 @@
+import { presentEvent } from "@/content/competition";
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const MEMBERSHIP_URL = "https://usag.uventex.com/memberships";
+import { membershipPrices } from "@/content/membership";
 const EVENTS_URL = "https://usag.smoothcomp.com/en/federation/362/events";
 
 interface Event {
@@ -52,7 +53,7 @@ const Events = () => {
 
       const { data, error } = await query;
       if (error) throw error;
-      return data as Event[];
+      return (data as Event[]).map(presentEvent);
     },
   });
 
@@ -310,7 +311,7 @@ const Events = () => {
             </h2>
             <p className="text-muted-foreground mb-8">
               Want to host a USA Grappling sanctioned event? Get official status, 
-              insurance coverage, and promotional support. Event sanctions are $115 per event.
+              applicable insurance protection and Certificate of Insurance requests, subject to policy terms and event requirements. Event sanctions are ${membershipPrices.eventSanction} per event. Contact USA Grappling to confirm current coverage.
             </p>
             <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
               <a href="/contact">Contact Us to Get Started</a>

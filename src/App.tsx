@@ -41,6 +41,7 @@ const App = () => (
             <Route path="/membership" element={<Membership />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/faq/index.html" element={<FAQ />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/news" element={<News />} />
             <Route path="/news/:slug" element={<PressRelease />} />
